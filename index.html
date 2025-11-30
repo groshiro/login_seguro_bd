@@ -1,0 +1,156 @@
+<?php
+// Arquivo: index.php
+require_once 'conexao.php'; 
+// A variável $status_conexao está agora definida.
+?>
+<!DOCTYPE html>
+<html LANG="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login Seguro</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* GARANTE QUE O FUNDO SE EXPANDA */
+        html,
+        body {
+            height: 100%;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+
+            /* CORREÇÃO: Caminho Relativo para a Imagem */
+            background-image: url('Nina.jpg');
+
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            background-color: #333;
+            /* Cor de fallback */
+        }
+
+        /* 🌟 CSS ADICIONAL PARA ESTILIZAR E CENTRALIZAR O CONTEÚDO 🌟 */
+        .login-container {
+            max-width: 350px;
+            margin: 100px auto;
+            /* CENTRALIZAÇÃO HORIZONTAL */
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.9);
+            /* Fundo semi-transparente */
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-container p {
+            color: #020202;
+            /* Garante que o texto seja PRETO */
+            background-color: #f0f0f0;
+            /* Fundo levemente cinza para a caixa de status */
+            padding: 10px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        /* Estilos de Formulário */
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        /* 1. Estilo Básico do Botão (Obrigatório) */
+        button[type="submit"] {
+            padding: 10px 20px;
+            background-color: #007bff;
+            /* Azul primário */
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            /* Transição suave para o efeito hover */
+            width: 100%;
+            margin-top: 15px;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        /* 2. Estilo Hover (Efeito) */
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+            /* Azul mais escuro no hover */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            /* Sombra para dar profundidade */
+        }
+
+        .alerta-erro {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <p style="font-weight: bold; padding: 10px; color: #333; background-color: #f0f0f0;">
+            <?php echo $status_conexao; ?>
+        </p>
+
+        <h1>Login</h1>
+        <form action="validar_login.php" method="POST">
+            <label for="usuario">Login:</label>
+            <input type="text" id="usuario" name="login" required><br><br>
+
+            <label for="pswd">Senha:</label>
+            <input type="password" id="pswd" name="pswd" required><br><br>
+
+
+            <button type="submit">Entrar</button>
+            <p style="text-align: center; margin-top: 15px;">
+                Novo por aqui?
+                <a href="cadastro.php">Crie sua conta!</a>
+            </p>
+        </form>
+
+        <div id="alerta-erro" style="color: red; margin-top: 10px; font-weight: bold;"></div>
+
+        <script>
+            // ... script JavaScript de leitura da URL (mantido inalterado) ...
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.has('erro')) {
+                const codigoErro = params.get('erro');
+                let mensagem = "";
+                const alertaDiv = document.getElementById('alerta-erro');
+
+                if (codigoErro === '1') {
+                    mensagem = "Erro: Usuário ou senha inválidos.";
+                } else if (codigoErro === '3') {
+                    mensagem = "Erro Crítico: Falha na conexão com o BD.";
+                } else if (codigoErro === '2') {
+                    mensagem = "Erro: Por favor, preencha todos os campos.";
+                }
+
+                alertaDiv.innerHTML = mensagem;
+            }
+        </script>
+    </div>
+</body>
+
+</html>
